@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Operation profit is computed by a DB trigger (compute_operation_profit); src/lib/finance.ts calcProfit mirrors it for previews — keep both in sync.
+- bank_settings is append-only history; the newest row is current. bank_since resets only when initial_bank changes.
+- App data is read/written from the browser Supabase client under RLS (owner-only policies); pages live under src/routes/_authenticated.
