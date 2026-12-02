@@ -80,6 +80,9 @@
   --color-profit: var(--profit);
   --color-loss: var(--loss);
   --color-glass: var(--glass);
+  --color-silver: var(--silver);
+  --color-bronze: var(--bronze);
+  --color-diamond: var(--diamond);
 }
 
 :root, .dark {
@@ -107,6 +110,9 @@
   --ring: oklch(0.541 0.247 293);
   --gold: oklch(0.861 0.173 91.9);
   --gold-foreground: oklch(0.2 0.03 80);
+  --silver: oklch(0.8 0.015 250);
+  --bronze: oklch(0.72 0.105 58);
+  --diamond: oklch(0.8 0.115 220);
   --profit: oklch(0.765 0.177 163.2);
   --loss: oklch(0.668 0.22 22);
   --glass: oklch(0.2 0.03 292 / 55%);

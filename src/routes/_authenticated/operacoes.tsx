@@ -43,6 +43,7 @@ function Operations() {
     },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["operations"] });
+      qc.invalidateQueries({ queryKey: ["consistency-ranking"] });
       toast.success("Operação excluída");
     },
     onError: () => toast.error("Não foi possível excluir"),

@@ -118,6 +118,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      gamification_day_outcome: {
+        Args: { _losses: number; _wins: number }
+        Returns: string
+      }
       gamification_summary: {
         Args: { _as_of: string; _days: Json }
         Returns: Json

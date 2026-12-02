@@ -33,3 +33,9 @@ use the editor.
 - Operation profit is computed by a DB trigger (compute_operation_profit); src/lib/finance.ts calcProfit mirrors it for previews — keep both in sync.
 - bank_settings is append-only history; the newest row is current. bank_since resets only when initial_bank changes.
 - App data is read/written from the browser Supabase client under RLS (owner-only policies); pages live under src/routes/_authenticated.
+- Cross-user ranking reads use only the authenticated `get_consistency_ranking` database projection; it returns consistency fields, names and photos, never financial rows or emails.
+- Gamification is calculated from all source operations on every read, using São Paulo calendar days and chronological zero-floor scoring; this avoids duplicate awards and makes historical corrections deterministic without changing financial management.
+- Consecutive WIN streaks require adjacent calendar days; an unoperated day breaks the streak, and a last WIN yesterday remains current until today ends.
+- Ranking photos live in a private bucket with authenticated read and owner-folder writes, reusing the existing profile; signed URLs keep uploads out of public storage.
+- Operation create, edit and delete invalidate ranking queries; the ranking also refreshes while open to reflect other participants without database polling jobs.
+- Database gamification rules are regression-tested with read-only SQL fixtures in `src/test/gamification.sql`; never persist simulated ranking data.

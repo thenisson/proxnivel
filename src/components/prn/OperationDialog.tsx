@@ -73,6 +73,7 @@ export function OperationDialog({
     },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["operations"] });
+      qc.invalidateQueries({ queryKey: ["consistency-ranking"] });
       toast.success(operation ? "Operação atualizada" : "Operação registrada");
       setOpen(false);
     },

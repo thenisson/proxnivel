@@ -1,6 +1,6 @@
 import { createFileRoute, Link, Outlet, redirect, useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
-import { History, LayoutDashboard, LogOut, Settings2 } from "lucide-react";
+import { History, LayoutDashboard, LogOut, Settings2, Trophy } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Logo } from "@/components/prn/Logo";
 import { Button } from "@/components/ui/button";
@@ -17,6 +17,7 @@ export const Route = createFileRoute("/_authenticated")({
 const NAV = [
   { to: "/dashboard", label: "Painel", icon: LayoutDashboard },
   { to: "/operacoes", label: "Operações", icon: History },
+  { to: "/ranking", label: "Ranking", icon: Trophy },
   { to: "/configuracoes", label: "Gerenciamento", icon: Settings2 },
 ] as const;
 
@@ -58,7 +59,7 @@ function AppShell() {
       <main className="min-w-0 px-4 pb-28 pt-6 sm:px-8 md:pb-10">
         <Outlet />
       </main>
-      <nav className="fixed inset-x-3 bottom-3 z-30 grid grid-cols-3 rounded-2xl border border-border bg-background/90 p-1.5 backdrop-blur md:hidden">
+      <nav className="fixed inset-x-3 bottom-3 z-30 grid grid-cols-4 rounded-2xl border border-border bg-background/90 p-1.5 backdrop-blur md:hidden">
         {NAV.map((n) => (
           <Link
             key={n.to}
