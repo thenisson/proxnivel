@@ -27,6 +27,7 @@ export type Database = {
           stop_loss_pct: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           bank_since?: string
           created_at?: string
@@ -65,6 +66,7 @@ export type Database = {
           result: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           created_at?: string
@@ -91,16 +93,20 @@ export type Database = {
       }
       profiles: {
         Row: {
+          avatar_url: string | null
           created_at: string
           full_name: string | null
           id: string
         }
+        ComputedFields: never
         Insert: {
+          avatar_url?: string | null
           created_at?: string
           full_name?: string | null
           id: string
         }
         Update: {
+          avatar_url?: string | null
           created_at?: string
           full_name?: string | null
           id?: string
@@ -112,7 +118,14 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      gamification_summary: {
+        Args: { _as_of: string; _days: Json }
+        Returns: Json
+      }
+      get_consistency_ranking: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
     }
     Enums: {
       [_ in never]: never
