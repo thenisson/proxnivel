@@ -1,6 +1,6 @@
 import { queryOptions } from "@tanstack/react-query";
 import { z } from "zod";
-import { supabase } from "@/integrations/supabase/client";
+import { getRanking } from "./ranking.functions";
 
 export const LEVELS = [
   { name: "Bronze", points: 100, days: 1 },
@@ -34,19 +34,6 @@ export const rankingQuery = queryOptions({
   refetchInterval: 30_000,
   refetchOnWindowFocus: true,
   queryFn: async () => {
-    const { data, error } = await supabase.rpc("get_consistency_ranking");
-    if (error) throw error;
-    const ranking = rankingSchema.parse(data);
-    const paths = [...new Set(ranking.participants.flatMap((p) =>
-      p.avatar_url && !p.avatar_url.startsWith("https://") ? [p.avatar_url] : [],
-    ))];
-    if (paths.length) {
-      const { data: photos } = await supabase.storage.from("ranking-avatars").createSignedUrls(paths, 3600);
-      const urls = new Map(photos?.map((photo) => [photo.path, photo.signedUrl]));
-      ranking.participants = ranking.participants.map((p) => ({
-        ...p, avatar_url: p.avatar_url?.startsWith("https://") ? p.avatar_url : urls.get(p.avatar_url ?? "") ?? null,
-      }));
-    }
-    return ranking;
+    return rankingSchema.parse(JSON.parse(await getRanking()));
   },
 });

@@ -39,3 +39,4 @@ use the editor.
 - Ranking photos live in a private bucket with authenticated read and owner-folder writes, reusing the existing profile; signed URLs keep uploads out of public storage.
 - Operation create, edit and delete invalidate ranking queries; the ranking also refreshes while open to reflect other participants without database polling jobs.
 - Database gamification rules are regression-tested with read-only SQL fixtures in `src/test/gamification.sql`; never persist simulated ranking data.
+- Ranking photos: storage reads are owner-only; the getRanking server function signs current profile photos with the admin client so no cross-user storage policy is needed.
